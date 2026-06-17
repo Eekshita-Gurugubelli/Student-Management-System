@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Profile</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            /* YOUR EXACT LOCKED BACKGROUND SHADES */
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 30%, #a1c4fd 70%, #c2e9fb 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .bg-icon {
+            position: absolute;
+            fill: rgba(255, 255, 255, 0.65);
+            pointer-events: none;
+            z-index: 1;
+        }
+        /* Custom messy placement for Profile page background */
+        .p1 { width: 95px; height: 95px; top: 8%; left: 12%; transform: rotate(15deg); }
+        .p2 { width: 80px; height: 80px; top: 45%; right: 5%; transform: rotate(-20deg); }
+        .p3 { width: 110px; height: 110px; bottom: 10%; left: 6%; transform: rotate(45deg); }
+        .p4 { width: 75px; height: 75px; bottom: 25%; right: 18%; transform: rotate(-10deg); }
+
+        .container {
+            width: 380px;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            padding: 40px 30px;
+            border-radius: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.05), 0 0 0 8px rgba(255, 255, 255, 0.4);
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            border: 2px solid rgba(255, 255, 255, 0.6);
+        }
+
+        .avatar {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #fa709a, #fee140);
+            border-radius: 50%;
+            margin: 0 auto 15px auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 32px;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(250, 112, 154, 0.3);
+        }
+
+        h2 {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 28px;
+            margin: 0 0 20px 0;
+            font-weight: 800;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 5px;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            font-size: 15px;
+        }
+
+        .label { color: #657786; font-weight: 600; }
+        .val { color: #333333; font-weight: 700; }
+
+        .nav-btn {
+            background: linear-gradient(135deg, #fa709a 0%, #96e6a1 100%);
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 14px;
+            margin-top: 25px;
+            border-radius: 16px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(250, 112, 154, 0.25);
+        }
+    </style>
+</head>
+<body>
+
+<svg class="bg-icon p1" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/></svg>
+<svg class="bg-icon p2" viewBox="0 0 24 24"><path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3z"/></svg>
+<svg class="bg-icon p3" viewBox="0 0 24 24"><path d="M12 4.5C10.23 3.56 8.13 3 6 3s-4.23.56-6 1.5v14.5c1.77-.94 3.87-1.5 6-1.5s4.23.56 6 1.5V4.5z"/></svg>
+<svg class="bg-icon p4" viewBox="0 0 24 24"><path d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v3c0 2.42 1.72 4.44 4.05 4.9A5.993 5.993 0 0 0 11 17.93V20H7v2h10v-2h-4v-2.07c2.96-.34 5.27-2.61 5.95-5.51C21.28 11.94 21 9.92 21 7c0-1.1-.9-2-2-2z"/></svg>
+
+<div class="container">
+    <div class="avatar">S</div>
+    <h2>My Profile</h2>
+    <div class="info-row"><span class="label">Academic Status</span><span class="val">Undergraduate Student</span></div>
+    <div class="info-row"><span class="label">Current Term</span><span class="val">Semester IV</span></div>
+    <div class="info-row"><span class="label">Core Branch</span><span class="val">Computer Science</span></div>
+    <button class="nav-btn" onclick="window.location.href='dashboard.html'">Back to Terminal</button>
+</div>
+
+</body>
+</html>

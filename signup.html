@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Login</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            /* YOUR EXACT LOCKED BACKGROUND SHADES */
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 30%, #a1c4fd 70%, #c2e9fb 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Scattered Wallpaper Icons style */
+        .bg-icon {
+            position: absolute;
+            fill: rgba(255, 255, 255, 0.65);
+            pointer-events: none;
+            z-index: 1;
+        }
+        /* Random, scattered coordinates to break the corner pattern */
+        .i1 { width: 90px; height: 90px; top: 12%; left: 7%; transform: rotate(-15deg); }
+        .i2 { width: 75px; height: 75px; top: 22%; right: 25%; transform: rotate(20deg); }
+        .i3 { width: 110px; height: 110px; bottom: 8%; right: 6%; transform: rotate(-10deg); }
+        .i4 { width: 85px; height: 85px; bottom: 25%; left: 18%; transform: rotate(35deg); }
+        .i5 { width: 70px; height: 70px; top: 40%; left: 4%; transform: rotate(-25deg); }
+        .i6 { width: 95px; height: 95px; top: 8%; right: 8%; transform: rotate(15deg); }
+
+        .container {
+            width: 360px;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            padding: 45px 35px;
+            border-radius: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.05), 0 0 0 8px rgba(255, 255, 255, 0.4);
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            border: 2px solid rgba(255, 255, 255, 0.6);
+        }
+
+        h2 {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 32px;
+            margin-bottom: 25px;
+            font-weight: 800;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px;
+            margin: 12px 0;
+            background: rgba(255, 255, 255, 0.9);
+            border: 2px solid #e1e8ed;
+            border-radius: 16px;
+            box-sizing: border-box;
+            font-size: 15px;
+            color: #333333;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        input:focus {
+            border-color: #fa709a;
+            box-shadow: 0 0 0 4px rgba(250, 112, 154, 0.15);
+            background: #ffffff;
+        }
+
+        button {
+            background: linear-gradient(135deg, #fa709a 0%, #96e6a1 100%);
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 16px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(250, 112, 154, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(250, 112, 154, 0.5);
+        }
+
+        .pass {
+            display: flex;
+            align-items: center;
+            position: relative;
+            width: 100%;
+        }
+
+        .pass button {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            margin: 0;
+            padding: 0;
+            width: auto;
+            background: transparent !important;
+            color: #fa709a;
+            font-size: 18px;
+            box-shadow: none !important;
+        }
+
+        p {
+            margin-top: 25px;
+            color: #657786;
+            font-size: 14px;
+        }
+
+        p a {
+            color: #fa709a;
+            font-weight: 700;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+<svg class="bg-icon i1" viewBox="0 0 24 24"><path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zM5 13.18v4.32l7 3.82 7-3.82v-4.32l-7 3.82-7-3.82z"/></svg>
+<svg class="bg-icon i2" viewBox="0 0 24 24"><path d="M12 17c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm6-9h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zM9 6c0-1.66 1.34-3 3-3s3 1.34 3 3v2H9V6zm9 14H6V10h12v10z"/></svg>
+<svg class="bg-icon i3" viewBox="0 0 24 24"><path d="M12 4.5C10.23 3.56 8.13 3 6 3s-4.23.56-6 1.5v14.5c1.77-.94 3.87-1.5 6-1.5s4.23.56 6 1.5V4.5zm12 0c-1.77-.94-3.87-1.5-6-1.5s-4.23.56-6 1.5v14.5c1.77-.94 3.87-1.5 6-1.5s4.23.56 6 1.5V4.5z"/></svg>
+<svg class="bg-icon i4" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+<svg class="bg-icon i5" viewBox="0 0 24 24"><path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3z"/></svg>
+<svg class="bg-icon i6" viewBox="0 0 24 24"><path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z"/></svg>
+
+<div class="container">
+    <h2>Student Login</h2>
+    <input type="email" id="loginEmail" placeholder="Enter Registered Email">
+    
+    <div class="pass">
+        <input type="password" id="loginPass" placeholder="Enter Password">
+        <button type="button" onclick="handleLoginPasswordToggle()">👁</button>
+    </div>
+
+    <button onclick="login()">Login to Dashboard</button>
+    <p>Don't have an account? <a href="signup.html">Create One</a></p>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
